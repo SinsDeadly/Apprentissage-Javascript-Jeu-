@@ -58,7 +58,7 @@ function validerNom(nom) {
  * @throws {Error}
  */
 function validerEmail(email) {
-    let emailRegExp = new RegExp("[a-z0-9._-]+@[a-z0-9._-]+\\.[a-z0-9._-]+")
+    let emailRegExp = new RegExp("^[a-z0-9._+-]+@[a-z0-9.-]+\\.[a-z]{2,}$", "i")
     if (!emailRegExp.test(email)) {
         throw new Error("L'email n'est pas valide.")
     }
@@ -153,6 +153,11 @@ function lancerJeu() {
                 // Sinon nous voulons jouer avec la liste des phrases
                 listeProposition = listePhrases
             }
+            // On recommence une partie avec la nouvelle liste
+            i = 0
+            score = 0
+            btnValiderMot.disabled = false
+            afficherResultat(score, i)
             // Et on modifie l'affichage en direct. 
             afficherProposition(listeProposition[i])
         })
